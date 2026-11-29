@@ -65,3 +65,17 @@ Every request that was executed is recorded per cluster with its status, risk an
 ## Schema for completion
 
 `GET /clusters/{id}/schema` returns the indices, aliases and flattened mapping fields (see [esclient.md](esclient.md)). The answer is cached per cluster for 30 seconds, because editors ask often and large clusters are slow, and the cache is dropped when the cluster is deleted.
+
+## Console workspace
+
+The web console uses Monaco with locally bundled editor assets, so it does not need a CDN or an internet connection to load the editor.
+
+- Select a registered cluster from the cluster picker. The selected cluster is shared with the rest of the workspace.
+- Open multiple console tabs with the plus button. Tabs can be renamed by double-clicking their title, and their contents and active tab are persisted in the browser.
+- Put the cursor in a request and use **Run** or **Ctrl/Cmd+Enter** to execute that request only.
+- Use **Ctrl/Cmd+PageUp** and **Ctrl/Cmd+PageDown** to switch console tabs.
+- Use **Ctrl/Cmd+K** or **History** to search previously executed requests. Restore opens a request in a new tab.
+- Responses can be inspected as formatted JSON or, when the response shape supports it, as a table or a bucket chart. Table results can be exported as CSV.
+- On production clusters, the server may hold a write request for confirmation. Dangerous requests are held on every environment. The UI displays the server's risk and reason; declining the confirmation sends no request.
+
+History contains the full request text, including bodies that may contain credentials or other sensitive values. It is stored in the owner-only Searchboard database, not in the browser tab state. Clear it when it is no longer needed.
