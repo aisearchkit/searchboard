@@ -97,6 +97,7 @@ Searchboard contacts the cluster before storing anything.
 - Resource percentages on a node are omitted when the node did not report them.
 - Index `health` follows the Elasticsearch rule: `red` when a primary is not active, `yellow` when only replicas are missing, otherwise `green`.
 - The whole snapshot fails with `502` if any cluster call fails, so a partial matrix is never shown.
+- The web matrix polls the selected cluster every 10 seconds. Its index rows are virtualized inside a bounded scroll viewport; only visible rows plus an eight-row overscan window are mounted. Row heights are measured because shard chips may wrap, while node columns keep stable widths during vertical scrolling.
 
 ### `GET /clusters/{id}/allocation-explain`
 
