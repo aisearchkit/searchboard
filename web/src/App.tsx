@@ -1,8 +1,10 @@
+import { lazy, Suspense } from "react"
 import { NavLink, Navigate, Route, Routes } from "react-router-dom"
 import { Activity, Bot, Grid3x3, MoveRight, Terminal } from "lucide-react"
 import { cn } from "@/lib/utils"
 import ClusterMatrix from "@/pages/ClusterMatrix"
-import DevTools from "@/pages/DevTools"
+
+const DevTools = lazy(() => import("@/pages/DevTools"))
 import Telemetry from "@/pages/Telemetry"
 import Migration from "@/pages/Migration"
 import Inspector from "@/pages/Inspector"
@@ -42,7 +44,14 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Navigate to="/matrix" replace />} />
           <Route path="/matrix" element={<ClusterMatrix />} />
-          <Route path="/devtools" element={<DevTools />} />
+          <Route
+            path="/devtools"
+            element={
+              <Suspense fallback={<p className="text-sm text-muted-foreground">Loading DevTools...</p>}>
+                <DevTools />
+              </Suspense>
+            }
+          />
           <Route path="/telemetry" element={<Telemetry />} />
           <Route path="/migration" element={<Migration />} />
           <Route path="/inspector" element={<Inspector />} />

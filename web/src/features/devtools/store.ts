@@ -7,8 +7,7 @@ export interface Tab {
   text: string
 }
 
-export const DEFAULT_TEXT = `# Run the request under the cursor with Ctrl/Cmd+Enter.
-GET _cluster/health
+export const DEFAULT_TEXT = `GET _cluster/health
 
 POST _search
 {
