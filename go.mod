@@ -4,7 +4,7 @@ go 1.27.4
 
 require (
 	github.com/bytedance/gopkg v0.1.4
-	github.com/bytedance/sonic v1.15.5
+	github.com/bytedance/sonic v1.16.0
 	github.com/cloudwego/netpoll v0.7.5
 	golang.org/x/net v0.63.0
 	gopkg.in/yaml.v3 v3.0.1
