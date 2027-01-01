@@ -3,7 +3,7 @@ module github.com/searchboard/searchboard
 go 1.27.4
 
 require (
-	github.com/bytedance/gopkg v0.1.4
+	github.com/bytedance/gopkg v0.2.0
 	github.com/bytedance/sonic v1.15.5
 	github.com/cloudwego/netpoll v0.7.5
 	golang.org/x/net v0.63.0
